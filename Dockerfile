@@ -59,8 +59,7 @@ RUN apt-get update && apt-get upgrade -y && \
     sleuthkit \
     yara \
     md5deep \
-    strings \
-    hexdump \
+    bsdextrautils \
     xxd \
     file \
     clamav \

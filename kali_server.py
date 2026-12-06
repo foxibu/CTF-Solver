@@ -2102,17 +2102,6 @@ def health_check():
         "all_essential_tools_available": all_essential_tools_available
     })
 
-@app.route("/mcp/capabilities", methods=["GET"])
-def get_capabilities():
-    # Return tool capabilities similar to our existing MCP server
-    pass
-
-@app.route("/mcp/tools/kali_tools/<tool_name>", methods=["POST"])
-def execute_tool(tool_name):
-    # Direct tool execution without going through the API server
-    pass
-
-
 # ============================================================================
 # INITIALIZATION
 # ============================================================================
