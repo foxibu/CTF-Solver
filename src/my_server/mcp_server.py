@@ -2783,8 +2783,26 @@ def main():
     if args.transport == "stdio":
         mcp.run(transport="stdio")
     else:
-        logger.info(f"Listening on {args.host}:{args.port}/mcp")
-        mcp.run(transport=args.transport, host=args.host, port=args.port, path="/mcp")
+        # FastMCP reads host/port from its settings; run() only accepts
+        # transport and mount_path. The HTTP endpoint is served at
+        # settings.streamable_http_path (default "/mcp").
+        mcp.settings.host = args.host
+        mcp.settings.port = args.port
+        # FastMCP auto-enables DNS-rebinding protection whenever the server is
+        # built with a localhost default host, allowing only localhost Host
+        # headers. This branch is for serving behind a platform (Railway,
+        # reverse proxy) that forwards requests under its own hostname, so that
+        # protection would reject every real request with HTTP 421. Disable it
+        # for the explicit HTTP bind. (The Smithery create_server path is left
+        # untouched and keeps the default.)
+        from mcp.server.transport_security import TransportSecuritySettings
+        mcp.settings.transport_security = TransportSecuritySettings(
+            enable_dns_rebinding_protection=False
+        )
+        path = (mcp.settings.sse_path if args.transport == "sse"
+                else mcp.settings.streamable_http_path)
+        logger.info(f"Listening on {args.host}:{args.port}{path}")
+        mcp.run(transport=args.transport)
 
 if __name__ == "__main__":
     main()
