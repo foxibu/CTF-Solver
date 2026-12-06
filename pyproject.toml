@@ -1,5 +1,5 @@
 [build-system]
-requires = ["uv_build>=0.8.15,<0.9.0"]
+requires = ["uv_build>=0.8.15,<0.14.0"]
 build-backend = "uv_build"
 
 [project]
@@ -9,9 +9,12 @@ description = "My MCP server"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "mcp[cli]>=1.13.0",
+    # mcp 2.x renamed FastMCP -> MCPServer and removed mcp.server.fastmcp;
+    # this server targets the FastMCP (1.x) API, so cap below 2.0.
+    "mcp[cli]>=1.13.0,<2",
     "smithery>=0.1.23",
-    "requests",
+    # Floor above CVE-2024-35195 (requests < 2.32).
+    "requests>=2.32.0",
     "flask>=3.0.0",
     "pexpect>=4.9.0",
     "uvicorn>=0.30.0",
