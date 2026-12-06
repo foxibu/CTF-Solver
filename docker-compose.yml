@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   ctf-solver:
     build:
@@ -10,9 +8,9 @@ services:
     ports:
       - "5000:5000"
     volumes:
-      # Persist session data
-      - ./sessions:/app/sessions
-      - ./workspaces:/app/workspaces
+      # Persist session data and per-session workspaces.
+      # kali_server.py stores both under /tmp/mcp_sessions.
+      - ./sessions:/tmp/mcp_sessions
       # Mount wordlists (if you have custom ones)
       - ./wordlists:/wordlists:ro
     environment:
@@ -41,7 +39,3 @@ services:
 networks:
   ctf-network:
     driver: bridge
-
-volumes:
-  sessions:
-  workspaces:

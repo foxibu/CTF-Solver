@@ -11,6 +11,7 @@ Model Context Protocol을 통해 AI 어시스턴트를 55개 이상의 Kali Linu
 [![Docker](https://img.shields.io/badge/Docker-Supported-2496ED.svg?logo=docker&logoColor=white)](#-docker-배포)
 [![Security Tools](https://img.shields.io/badge/Security_Tools-55+-green.svg)](KALI_TOOLS_INSTALLATION.md)
 [![CTF Categories](https://img.shields.io/badge/CTF_Categories-7-orange.svg)](#-지원되는-ctf-카테고리)
+[![smithery badge](https://smithery.ai/badge/@atimevil/mcp-kali-server)](https://smithery.ai/server/@atimevil/mcp-kali-server)
 
 [기능](#-기능) • [빠른 시작](#-빠른-시작) • [문서](#-문서) • [아키텍처](#-아키텍처) • [법적 고지](#%EF%B8%8F-법적-고지)
 
@@ -266,7 +267,7 @@ python3 kali_server.py
 
 **MCP 클라이언트** (`src/my_server/mcp_server.py`)
 - FastMCP 프로토콜 구현
-- 55개 이상의 MCP 도구 래퍼
+- 52개의 MCP 도구 래퍼
 - AI 가이드 워크플로우 프롬프트
 - 리소스 (서버 상태, 워드리스트, 가이드)
 
