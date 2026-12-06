@@ -79,7 +79,6 @@ Defaults: `DEFAULT_KALI_SERVER = "http://localhost:5000"`, `DEFAULT_REQUEST_TIME
 - `SessionManager` keeps sessions in memory (lost on restart). Workspaces are `/tmp/mcp_sessions/session_<uuid>`. `cleanup_old_sessions` exists (24 h) but is not scheduled anywhere.
 - `InteractiveSession` wraps `pexpect.spawn` for interactive shells; instances live in the module-level `interactive_sessions` dict.
 - `/health` checks that `nmap`, `gobuster`, `dirb`, `nikto` are on `PATH` and returns `status`, `tools_status`, `all_essential_tools_available`.
-- `/mcp/capabilities` and `/mcp/tools/kali_tools/<tool_name>` are empty stubs (`pass`). They return nothing useful; do not build on them without implementing them.
 
 ### Flask endpoints and the MCP tools that use them
 
