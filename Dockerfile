@@ -90,8 +90,8 @@ RUN apt-get update && apt-get upgrade -y && \
 # Install Python security tools
 RUN pip3 install --no-cache-dir \
     # Flask for API server
-    flask==3.0.0 \
-    requests==2.31.0 \
+    flask==3.1.3 \
+    requests==2.32.4 \
     # Pwnable tools
     ropgadget \
     pwntools \
