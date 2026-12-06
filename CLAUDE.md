@@ -75,7 +75,7 @@ Defaults: `DEFAULT_KALI_SERVER = "http://localhost:5000"`, `DEFAULT_REQUEST_TIME
 ### Kali API server (`kali_server.py`)
 
 - Flask app, `API_PORT` env var (default 5000), `DEBUG_MODE` env var, `--port` and `--debug` flags. Binds to `0.0.0.0`.
-- `CommandExecutor` runs a command with `subprocess.Popen(shell=True)`, reads stdout/stderr on threads, and on timeout terminates then kills the process while keeping partial output. `COMMAND_TIMEOUT = 180` seconds (the inline comment says "5 minutes", but the value is 180 s).
+- `CommandExecutor` runs a command with `subprocess.Popen(shell=True)`, reads stdout/stderr on threads, and on timeout terminates then kills the process while keeping partial output. `COMMAND_TIMEOUT = 180` seconds.
 - `SessionManager` keeps sessions in memory (lost on restart). Workspaces are `/tmp/mcp_sessions/session_<uuid>`. `cleanup_old_sessions` exists (24 h) but is not scheduled anywhere.
 - `InteractiveSession` wraps `pexpect.spawn` for interactive shells; instances live in the module-level `interactive_sessions` dict.
 - `/health` checks that `nmap`, `gobuster`, `dirb`, `nikto` are on `PATH` and returns `status`, `tools_status`, `all_essential_tools_available`.
@@ -261,7 +261,7 @@ The Dockerfile pins `flask==3.0.0` and `requests==2.31.0` for the Kali container
 ### Docker
 - `Dockerfile` builds on `kalilinux/kali-rolling` and installs roughly 50+ tools (nmap, gobuster, dirb, nikto, sqlmap, wpscan, hydra, john, hashcat, radare2, checksec, strace/ltrace, binwalk, foremost, steghide, exiftool, tesseract, sleuthkit, yara, and so on), plus pip tools (pwntools, ROPgadget, volatility3, slither-analyzer, mythril, web3, s3scanner, scoutsuite), AWS CLI v2, RsaCtfTool, Pacu, YARA rules, pwndbg, and solc 0.8.0 via `solc-select`.
 - The image runs **only** `python3 kali_server.py` and exposes port 5000, with a `/health` healthcheck. The MCP server is not started in the container; run it separately and point it at `http://<host>:5000`.
-- `docker-compose.yml` defines the `ctf-solver` service (image `foxibu/ctf-solver:latest`, port `5000:5000`, bridge network `ctf-network`, CPU/memory limits, `restart: unless-stopped`). It mounts `./sessions` and `./workspaces`, but `SessionManager` writes to `/tmp/mcp_sessions` inside the container, so those volumes do not currently persist session data.
+- `docker-compose.yml` defines the `ctf-solver` service (image `foxibu/ctf-solver:latest`, port `5000:5000`, bridge network `ctf-network`, CPU/memory limits, `restart: unless-stopped`). It mounts host `./sessions` at `/tmp/mcp_sessions`, where `SessionManager` stores sessions and their workspaces, so workspace files on disk persist across restarts. The in-memory session registry itself is still lost on restart.
 
 ### Railway
 - `Procfile`: `web: python src/my_server/mcp_server.py --transport streamable-http --host 0.0.0.0 --port $PORT`.
