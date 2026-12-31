@@ -267,7 +267,7 @@ python3 kali_server.py
 
 **MCP Client** (`src/my_server/mcp_server.py`)
 - FastMCP protocol implementation
-- 55+ MCP tool wrappers
+- 52 MCP tool wrappers
 - AI-guided workflow prompts
 - Resources (server status, wordlists, guides)
 

@@ -33,7 +33,7 @@ logger = logging.getLogger(__name__)
 # Configuration
 API_PORT = int(os.environ.get("API_PORT", 5000))
 DEBUG_MODE = os.environ.get("DEBUG_MODE", "0").lower() in ("1", "true", "yes", "y")
-COMMAND_TIMEOUT = 180  # 5 minutes default timeout
+COMMAND_TIMEOUT = 180  # 3 minutes default timeout
 
 app = Flask(__name__)
 
@@ -2101,17 +2101,6 @@ def health_check():
         "tools_status": tools_status,
         "all_essential_tools_available": all_essential_tools_available
     })
-
-@app.route("/mcp/capabilities", methods=["GET"])
-def get_capabilities():
-    # Return tool capabilities similar to our existing MCP server
-    pass
-
-@app.route("/mcp/tools/kali_tools/<tool_name>", methods=["POST"])
-def execute_tool(tool_name):
-    # Direct tool execution without going through the API server
-    pass
-
 
 # ============================================================================
 # INITIALIZATION
